@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Kelompok 4</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #0f172a, #581c87, #0f172a);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 25px 25px, #9C92AC 2px, transparent 0);
+            background-size: 50px 50px;
+            opacity: 0.2;
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            color: #d1d5db;
+            margin-bottom: 2rem;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .section {
+            padding: 5rem 1.5rem;
+            position: relative;
+        }
+        
+        .video-section {
+            background: linear-gradient(to bottom, #0f172a, #1e293b);
+        }
+        
+        .photo-section {
+            background: linear-gradient(to bottom, #1e293b, #0f172a);
+        }
+        
+        .github-section {
+            background: linear-gradient(to bottom, #0f172a, #000);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title h2 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .video-title {
+            background: linear-gradient(to right, #22d3ee, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .photo-title {
+            background: linear-gradient(to right, #34d399, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .github-title {
+            background: linear-gradient(to right, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+        
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s ease;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .video-container {
+            position: relative;
+            height: 16rem;
+            overflow: hidden;
+        }
+        
+        .video-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover .video-thumbnail {
+            transform: scale(1.1);
+        }
+        
+        .play-button {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .play-icon {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            padding: 1rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover .play-icon {
+            transform: scale(1.1);
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-description {
+            color: #9ca3af;
+        }
+        
+        .photo-card {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .photo-container {
+            position: relative;
+            height: 24rem;
+            overflow: hidden;
+            border-radius: 0.5rem;
+        }
+        
+        .photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+            cursor: pointer;
+        }
+        
+        .card:hover .photo {
+            transform: scale(1.1);
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .tag {
+            padding: 0.25rem 0.75rem;
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            color: #93c5fd;
+        }
+        
+        .github-card {
+            position: relative;
+        }
+        
+        .github-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .github-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .github-icon {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+        }
+        
+        .language-dot {
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+        
+        .html-color { background: #e34c26; }
+        .js-color { background: #f1e05a; }
+        
+        .stats {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            font-size: 0.875rem;
+            color: #9ca3af;
+        }
+        
+        .github-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .github-topic {
+            padding: 0.125rem 0.5rem;
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            color: #93c5fd;
+        }
+        
+        .github-btn {
+            width: 100%;
+            background: linear-gradient(to right, #8b5cf6, #ec4899);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .github-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .footer {
+            padding: 3rem 1.5rem;
+            text-align: center;
+            background: linear-gradient(to top, #000, transparent);
+        }
+        
+        .arrow-down {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        /* Modal Video */
+        #video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #video-player {
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(2rem);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-0.5rem);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.25rem; }
+            .section-title h2 { font-size: 2rem; }
+            .buttons { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Portofolio kel4</h1>
+            <p>Pengalaman Web yang Elegan & Beranimasi</p>
+            <div class="buttons">
+                <a href="/cdn-cgi/l/email-protection#91f2feffe5f0f2e5d1f4e9f0fce1fdf4bff2fefc" class="btn btn-outline">
+                    📧 Hubungi Saya
+                </a>
+                <a href="#github" class="btn btn-primary">
+                    🔗 Lihat Karya
+                </a>
+            </div>
+        </div>
+        <div class="arrow-down">⬇️</div>
+    </section>
+
+    <section class="section video-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="video-title">Showcase Video</h2>
+                <p style="color: #9ca3af;">Saksikan proyek terbaru saya dalam aksi</p>
+            </div>
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="video-container">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=450&fit=crop&crop=entropy&auto=format"
+                             alt="Demo Proyek 1" class="video-thumbnail">
+                        <div class="play-button" onclick="playVideo('assets/video1.mp4')">
+                            <div class="play-icon">▶️</div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Smart Lab control lampu&kipas</h3>
+                        <p class="card-description">Smart Lab Control Lampu dan Kipas adalah sistem otomatisasi di laboratorium untuk mengontrol lampu dan kipas secara praktis, baik manual maupun otomatis. Tujuannya agar penggunaan listrik lebih efisien, memudahkan guru dan siswa, serta memperkenalkan teknologi IoT di sekolah.
+
+Guru Pembimbing : Bapa Ajes</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="video-container">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=450&fit=crop&crop=entropy&auto=format" 
+                             alt="Demo Proyek 2" class="video-thumbnail">
+                        <div class="play-button" onclick="playVideo('assets/video2.mp4')">
+                            <div class="play-icon">▶️</div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Absensi Smart RFID</h3>
+                        <p class="card-description">Absensi Smart RFID adalah sistem absensi otomatis dengan kartu RFID.
+
+Guru Pembimbing : Bapa Ajes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section photo-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="photo-title">Karya Unggulan</h2>
+                <p style="color: #9ca3af;">Sekilas tentang proses kreatif saya</p>
+            </div>
+            <div class="card photo-card">
+                <div class="photo-container">
+                    <img src="gambar/fotoid1.jpeg" alt="Karya Unggulan" class="photo" onclick="zoomPhoto(this)">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title" style="font-size: 1.5rem;">Karya Idcard</h3>
+                    <p class="card-description" style="margin-bottom: 1.5rem;">
+                        Ini adalah contoh desain kartu identitas siswa SMK jurusan TKJ yang berisi foto, nama, dan kelas. Kartu ini dipakai sebagai tanda pengenal sekaligus dan untuk Absensi Smart RFID.
+                    </p>
+                    <div class="tags">
+                        <span class="tag">Desain</span>
+                        <span class="tag">Pengembangan</span>
+                        <span class="tag">Inovasi</span>
+                        <span class="tag">Modern</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section github-section" id="github">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="github-title">Proyek GitHub</h2>
+                <p style="color: #9ca3af;">Jelajahi kontribusi open source saya</p>
+            </div>
+            <div class="grid grid-2">
+                <div class="card github-card">
+                    <div class="card-content">
+                        <div class="github-header">
+                            <div class="github-info">
+                                <div class="github-icon">🔗</div>
+                                <div>
+                                    <h3 class="card-title">vll</h3>
+                                    <div style="display: flex; align-items: center; margin-top: 0.25rem;">
+                                        <div class="language-dot html-color"></div>
+                                        <span style="font-size: 0.875rem; color: #9ca3af;">HTML</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="https://v14873108-cloud.github.io/vll/" target="_blank" style="color: #9ca3af; text-decoration: none;">🔗</a>
+                        </div>
+                        <p class="card-description">Repositori portofolio pribadi dan showcase proyek saya. Dibangun dengan teknologi web modern dan menampilkan pola desain yang elegan.</p>
+                        <div class="stats">
+                            <span>⭐ 5</span>
+                            <span>🍴 2</span>
+                        </div>
+                        <div class="github-topics">
+                            <span class="github-topic">portofolio</span>
+                            <span class="github-topic">html</span>
+                            <span class="github-topic">css</span>
+                            <span class="github-topic">javascript</span>
+                            <span class="github-topic">desain-web</span>
+                        </div>
+                        <button class="github-btn" onclick="window.open('https://v14873108-cloud.github.io/vll/', '_blank')">
+                            🔗 Lihat Repositori
+                        </button>
+                    </div>
+                </div>
+                <div class="card github-card">
+                    <div class="card-content">
+                        <div class="github-header">
+                            <div class="github-info">
+                                <div class="github-icon">🔗</div>
+                                <div>
+                                    <h3 class="card-title">kelompokk-06</h3>
+                                    <div style="display: flex; align-items: center; margin-top: 0.25rem;">
+                                        <div class="language-dot js-color"></div>
+                                        <span style="font-size: 0.875rem; color: #9ca3af;">JavaScript</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="https://lisabitin881-bot.github.io/kelompokk-06/" target="_blank" style="color: #9ca3af; text-decoration: none;">🔗</a>
+                        </div>
+                        <p class="card-description">Proyek kolaborasi kelompok dengan fitur-fitur menarik dan implementasi teknologi terkini. Menampilkan kerja sama tim yang solid.</p>
+                        <div class="stats">
+                            <span>⭐ 8</span>
+                            <span>🍴 3</span>
+                        </div>
+                        <div class="github-topics">
+                            <span class="github-topic">kolaborasi</span>
+                            <span class="github-topic">javascript</span>
+                            <span class="github-topic">proyek-kelompok</span>
+                            <span class="github-topic">web-development</span>
+                        </div>
+                        <button class="github-btn" onclick="window.open('https://lisabitin881-bot.github.io/kelompokk-06/', '_blank')">
+                            🔗 Lihat Repositori
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="https://github.com/v14873108-cloud" target="_blank" class="btn btn-outline">
+                    🔗 Lihat Semua Repositori
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p style="color: #9ca3af; margin-bottom: 1rem;">
+            Dibuat dengan ❤️ menggunakan HTML, CSS, dan JavaScript
+        </p>
+        <p style="color: #6b7280; font-size: 0.875rem;">
+            © 2024 Portofolio. Semua hak dilindungi.
+        </p>
+    </footer>
+
+    <div id="video-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 9999; justify-content: center; align-items: center;">
+        <video id="video-player" controls autoplay style="max-width: 90%; max-height: 90%;"></video>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        function playVideo(videoSrc) {
+            const videoModal = document.getElementById('video-modal');
+            const videoPlayer = document.getElementById('video-player');
+            
+            videoPlayer.src = videoSrc;
+            videoModal.style.display = 'flex';
+            videoPlayer.play();
+            
+            // Menutup modal saat diklik di luar video
+            videoModal.onclick = function(event) {
+                if (event.target === videoModal) {
+                    videoPlayer.pause();
+                    videoModal.style.display = 'none';
+                }
+            };
+        }
+        
+        function zoomPhoto(img) {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1000;
+                cursor: pointer;
+            `;
+            
+            const zoomedImg = document.createElement('img');
+            zoomedImg.src = img.src;
+            zoomedImg.style.cssText = `
+                max-width: 90%;
+                max-height: 90%;
+                object-fit: contain;
+                border-radius: 0.5rem;
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            `;
+            
+            modal.appendChild(zoomedImg);
+            document.body.appendChild(modal);
+            
+            modal.onclick = () => document.body.removeChild(modal);
+        }
+        
+        // Smooth scrolling untuk anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
